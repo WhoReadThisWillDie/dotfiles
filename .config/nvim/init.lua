@@ -197,7 +197,7 @@ require("conform").setup({
 		javascriptreact = { "prettier" },
 		typescript = { "prettier" },
 		typescriptreact = { "prettier" },
-		python = { "ruff_format" },
+		python = { "ruff_organize_imports", "ruff_format" },
 	},
 })
 
@@ -276,6 +276,11 @@ require("lualine").setup({
 				"buffers",
 				mode = 4,
 				section_separators = { left = "", right = "" },
+				component_separators = { left = "", right = "" },
+				max_length = vim.o.columns - 1,
+				symbols = {
+					alternate_file = "",
+				},
 			},
 		},
 	},
