@@ -34,6 +34,7 @@ on-window-detected = [
     { if = 'test %{app-bundle-id} = com.apple.finder', run = 'layout floating' },
     { if = 'test %{app-bundle-id} = com.apple.ActivityMonitor', run = 'layout floating' },
     { if = 'test %{app-bundle-id} = company.thebrowser.Browser', run = 'move-node-to-workspace A' },
+    { if = 'test %{app-bundle-id} = app.zen-browser.zen', run = 'move-node-to-workspace A' },
     { if = 'test %{app-bundle-id} = net.imput.helium', run = 'move-node-to-workspace A' },
     { if = 'test %{app-bundle-id} = com.bitwarden.desktop', run = 'move-node-to-workspace B' },
     { if = 'test %{app-bundle-id} = com.microsoft.VSCode', run = 'move-node-to-workspace C' },
@@ -43,6 +44,8 @@ on-window-detected = [
     { if = 'test %{app-bundle-id} = md.obsidian', run = 'move-node-to-workspace N' },
     { if = 'test %{app-bundle-id} = com.akiflow.akiflow', run = 'move-node-to-workspace P' },
     { if = 'test %{app-bundle-id} = com.mitchellh.ghostty', run = ['fullscreen', 'layout floating', 'move-node-to-workspace T'] },
+    { if = 'test %{app-bundle-id} = com.superlogical.rex', run = 'move-node-to-workspace T' },
+	{ if = 'test %{app-bundle-id} = com.spotify.client', run = 'move-node-to-workspace U' },
     { if = 'test %{app-bundle-id} = dev.zed.Zed', run = ['move-node-to-workspace Z'] },
 ]
 
