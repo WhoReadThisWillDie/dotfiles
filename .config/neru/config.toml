@@ -4,6 +4,7 @@ passthrough_unbounded_keys = true
 [hotkeys]
 "Primary+Shift+Space" = "__disabled__"
 "Primary+Shift+R" = "recursive_grid --cursor-selection-mode hold"
+"Primary+Shift+H" = "hints"
 "Primary+Shift+S" = "scroll"
 "Primary+Shift+G" = "__disabled__"
 
@@ -31,17 +32,28 @@ sub_key_preview_text_color = "#880000"
 "Backspace" = "action backspace"
 "Cmd+Enter" = ["action right_click", "idle"]
 "Enter" = ["action left_click", "idle"]
-"Escape" = "idle"
 "Shift+D" = "action mouse_down"
 "Shift+Enter" = "action left_click"
-"Shift+I" = "action mouse_down"
 "Shift+L" = "action left_click"
 "Shift+M" = "action middle_click"
 "Shift+R" = "action right_click"
 "Shift+U" = "action mouse_up"
 "Space" = "action reset"
 "Tab" = "idle"
-"`" = "toggle-cursor-follow-selection"
+"Shift+S" = "action snap"
+
+[hints.hotkeys]
+"Backspace" = "action backspace"
+"Cmd+Enter" = ["action right_click", "idle"]
+"Enter" = ["action left_click", "idle"]
+"Shift+D" = "action mouse_down"
+"Shift+Enter" = "action left_click"
+"Shift+L" = "action left_click"
+"Shift+M" = "action middle_click"
+"Shift+R" = "action right_click"
+"Shift+U" = "action mouse_up"
+"Space" = "action reset"
+"Tab" = "idle"
 
 [scroll]
 invert_scroll = true
@@ -50,13 +62,11 @@ scroll_step_half = 250
 [scroll.hotkeys]
 "Cmd+Enter" = ["action right_click", "idle"]
 "Enter" = ["action left_click", "idle"]
-"Escape" = "idle"
 "PageDown" = "action page_down"
 "PageUp" = "action page_up"
 "Shift+D" = "action mouse_down"
 "Shift+Enter" = "action left_click"
 "Shift+G" = "action go_bottom"
-"Shift+I" = "action mouse_down"
 "Shift+L" = "action left_click"
 "Shift+M" = "action middle_click"
 "Shift+R" = "action right_click"
@@ -74,8 +84,8 @@ scroll_step_half = 250
 enabled = true
 
 [virtual_pointer.ui]
-size = 4
-color = "#FFFFAA22"
+font_size = 16
+text_color = "#FFFFAA22"
 
 [mode_indicator.scroll]
 enabled = true
