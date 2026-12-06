@@ -21,12 +21,13 @@ enabled = true
 
 [recursive_grid.ui]
 font_size = 16
-line_color = "#891818"
+line_color = "#44000000"
 highlight_color = "#11FFFFFF"
 text_color = "#DD0000"
 sub_key_preview = true
 sub_key_preview_font_size = 14
 sub_key_preview_text_color = "#880000"
+label_autohide_multiplier = 1.0
 
 [recursive_grid.hotkeys]
 "Backspace" = "action backspace"
