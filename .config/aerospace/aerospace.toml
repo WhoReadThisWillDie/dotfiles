@@ -2,6 +2,7 @@ config-version = 2
 
 start-at-login = true
 auto-reload-config = false
+experimental-native-tabs = true
 
 # https://nikitabobko.github.io/AeroSpace/guide#normalization
 enable-normalization-flatten-containers = true
@@ -44,7 +45,7 @@ on-window-detected = [
   { if = "test %{app-bundle-id} = com.tdesktop.Telegram", run = "move-node-to-workspace M" },
   { if = "test %{app-bundle-id} = md.obsidian", run = "move-node-to-workspace N" },
   { if = "test %{app-bundle-id} = com.akiflow.akiflow", run = "move-node-to-workspace P" },
-  { if = "test %{app-bundle-id} = com.mitchellh.ghostty", run = ["fullscreen", "layout floating", "move-node-to-workspace T"] },
+  { if = "test %{app-bundle-id} = com.mitchellh.ghostty", run = "move-node-to-workspace T" },
   { if = "test %{app-bundle-id} = com.superlogical.rex", run = "move-node-to-workspace T" },
   { if = "test %{app-bundle-id} = com.spotify.client", run = "move-node-to-workspace U" },
   { if = "test %{app-bundle-id} = dev.zed.Zed", run = ["move-node-to-workspace Z"] },
