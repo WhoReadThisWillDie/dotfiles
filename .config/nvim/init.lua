@@ -12,6 +12,7 @@ vim.o.listchars = "trail:·,tab:  "
 vim.o.winborder = "rounded"
 vim.o.termguicolors = true
 vim.o.showmode = false
+vim.o.swapfile = false
 
 -- keymaps
 vim.keymap.set({ "n", "i" }, "<C-s>", "<cmd>w<cr><esc>")
@@ -71,10 +72,12 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 -- plugin installation
 vim.pack.add({
 	{ src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
+	"https://github.com/y9san9/y9nika.nvim",
 	"https://github.com/neovim/nvim-lspconfig",
 	"https://github.com/mason-org/mason.nvim",
 	"https://github.com/mason-org/mason-lspconfig.nvim",
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", branch = "main" },
+	"https://github.com/nvim-treesitter/nvim-treesitter-context",
 	{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.x") },
 	"https://github.com/stevearc/conform.nvim",
 	"https://github.com/stevearc/oil.nvim",
@@ -84,6 +87,7 @@ vim.pack.add({
 	"https://github.com/lewis6991/gitsigns.nvim",
 	"https://github.com/windwp/nvim-autopairs",
 	"https://github.com/nvim-mini/mini.surround",
+	"https://github.com/nvim-mini/mini.cursorword",
 	"https://github.com/nvim-lualine/lualine.nvim",
 	"https://github.com/nvim-tree/nvim-web-devicons",
 	"https://github.com/brenoprata10/nvim-highlight-colors",
@@ -91,13 +95,14 @@ vim.pack.add({
 })
 
 -- theme
-require("catppuccin").setup({
-	flavour = "auto",
-	transparent_background = true,
-	no_italic = true,
-})
-
-vim.cmd.colorscheme("catppuccin-nvim")
+--require("catppuccin").setup({
+--flavour = "auto",
+--transparent_background = true,
+--no_italic = true,
+--})
+--
+--vim.cmd.colorscheme("catppuccin-nvim")
+vim.cmd.colorscheme("y9nika-coffee")
 
 -- lsp
 require("mason").setup()
@@ -167,6 +172,10 @@ vim.api.nvim_create_autocmd("FileType", {
 		end
 	end,
 })
+
+require("treesitter-context").setup()
+vim.api.nvim_set_hl(0, "TreesitterContext", { link = "Normal" })
+vim.api.nvim_set_hl(0, "TreesitterContextBottom", { underline = true, sp = "Grey" })
 
 -- completion
 require("blink.cmp").setup({
@@ -263,8 +272,10 @@ vim.keymap.set("v", "<leader>hr", function()
 end)
 
 -- dx
-require("nvim-autopairs").setup({})
-require("mini.surround").setup({})
+require("nvim-autopairs").setup()
+require("mini.surround").setup()
+require("mini.cursorword").setup()
+vim.api.nvim_set_hl(0, "MiniCursorword", { link = "Search" })
 
 -- visuals
 require("lualine").setup({

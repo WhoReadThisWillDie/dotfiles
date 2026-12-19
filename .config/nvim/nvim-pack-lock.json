@@ -29,6 +29,10 @@
       "rev": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
       "src": "https://github.com/mason-org/mason.nvim"
     },
+    "mini.cursorword": {
+      "rev": "fee9913b2a3c236704e1b53b54b0392e5769f20c",
+      "src": "https://github.com/nvim-mini/mini.cursorword"
+    },
     "mini.surround": {
       "rev": "33a2ebe5df8eb4751828fcba133e18ed0fbbdfab",
       "src": "https://github.com/nvim-mini/mini.surround"
@@ -48,6 +52,10 @@
     "nvim-treesitter": {
       "rev": "728e031f6b11d03d1f0708b7dc4fb0f1d9c8a137",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
+    },
+    "nvim-treesitter-context": {
+      "rev": "020b45f4e7ae427bbd1f2379079c13b34319fd3b",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter-context"
     },
     "nvim-web-devicons": {
       "rev": "58447c1fca354bbf184425e4a8d01deecbd6f3c4",
@@ -72,6 +80,10 @@
     "vim-wakatime": {
       "rev": "2a856d0b7863dc34ffc80647cb52fbd1319fe144",
       "src": "https://github.com/wakatime/vim-wakatime"
+    },
+    "y9nika.nvim": {
+      "rev": "dfc2b23c91340193ba6d049e1352d77fc59e874d",
+      "src": "https://github.com/y9san9/y9nika.nvim"
     }
   }
 }
