@@ -9,11 +9,9 @@ source "$BREW_PATH/share/zsh-fast-syntax-highlighting/fast-syntax-highlighting.p
 source "$BREW_PATH/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 # Autocomplete
 source "$BREW_PATH/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh"
-# fzf **
-source "$BREW_PATH/opt/fzf/shell/completion.zsh"
 
-# Tab completion
-autoload -Uz compinit && compinit
+# Show completion options on tab click
+zstyle ':autocomplete:*complete*:*' insert-unambiguous yes
 
 # History
 HISTFILE="$HOME/.zsh_history"
