@@ -23,6 +23,8 @@ vim.keymap.set("v", "<leader>/", "gc", { remap = true })
 vim.keymap.set("n", "<leader>/", "gcc", { remap = true })
 vim.keymap.set({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { expr = true })
 vim.keymap.set({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { expr = true })
+vim.keymap.set("n", "<leader>fn", "<cmd>bn<cr>")
+vim.keymap.set("n", "<leader>fp", "<cmd>bp<cr>")
 
 vim.keymap.set("n", "<leader>m", "<cmd>Mason<cr>")
 vim.keymap.set({ "n", "v" }, "<leader>f", function()
@@ -85,6 +87,7 @@ vim.pack.add({
 	"https://github.com/nvim-telescope/telescope-fzf-native.nvim",
 	"https://github.com/nvim-telescope/telescope.nvim",
 	"https://github.com/lewis6991/gitsigns.nvim",
+	"https://github.com/meanderingprogrammer/render-markdown.nvim",
 	"https://github.com/windwp/nvim-autopairs",
 	"https://github.com/nvim-mini/mini.surround",
 	"https://github.com/nvim-mini/mini.cursorword",
@@ -95,27 +98,46 @@ vim.pack.add({
 })
 
 -- theme
---require("catppuccin").setup({
---flavour = "auto",
---transparent_background = true,
---no_italic = true,
---})
---
---vim.cmd.colorscheme("catppuccin-nvim")
-vim.cmd.colorscheme("y9nika-coffee")
+require("catppuccin").setup({
+	flavour = "auto",
+	transparent_background = true,
+	no_italic = true,
+})
+
+vim.cmd.colorscheme("catppuccin-nvim")
+-- vim.cmd.colorscheme("y9nika-coffee")
 
 -- lsp
 require("mason").setup()
 require("mason-lspconfig").setup()
 
 vim.lsp.config("lua_ls", {
-	settings = {
-		Lua = {
-			diagnostics = {
-				globals = { "vim" },
+	on_init = function(client)
+		if not client.workspace_folders then
+			return
+		end
+
+		local path = vim.uv.fs_realpath(client.workspace_folders[1].name)
+		local config_path = vim.uv.fs_realpath(vim.fn.stdpath("config"))
+		local dotfiles_path = config_path and vim.fs.root(config_path, ".git")
+		if
+			(path ~= config_path and path ~= dotfiles_path)
+			or vim.uv.fs_stat(path .. "/.luarc.json")
+			or vim.uv.fs_stat(path .. "/.luarc.jsonc")
+		then
+			return
+		end
+
+		client.config.settings.Lua = vim.tbl_deep_extend("force", client.config.settings.Lua, {
+			workspace = {
+				library = {
+					vim.env.VIMRUNTIME,
+					vim.api.nvim_get_runtime_file("lua/lspconfig", false)[1],
+				},
 			},
-		},
-	},
+		})
+		client:notify("workspace/didChangeConfiguration", { settings = client.settings })
+	end,
 })
 
 vim.lsp.config("ts_ls", {
@@ -298,4 +320,5 @@ require("lualine").setup({
 		},
 	},
 })
-require("nvim-highlight-colors").setup({})
+require("nvim-highlight-colors").setup()
+require("render-markdown").setup()

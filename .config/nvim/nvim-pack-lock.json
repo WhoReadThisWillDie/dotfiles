@@ -69,6 +69,10 @@
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
       "src": "https://github.com/nvim-lua/plenary.nvim"
     },
+    "render-markdown.nvim": {
+      "rev": "d0eec75532054052517b493f70d9e804fb40a35c",
+      "src": "https://github.com/meanderingprogrammer/render-markdown.nvim"
+    },
     "telescope-fzf-native.nvim": {
       "rev": "b25b749b9db64d375d782094e2b9dce53ad53a40",
       "src": "https://github.com/nvim-telescope/telescope-fzf-native.nvim"
@@ -82,7 +86,7 @@
       "src": "https://github.com/wakatime/vim-wakatime"
     },
     "y9nika.nvim": {
-      "rev": "dfc2b23c91340193ba6d049e1352d77fc59e874d",
+      "rev": "2aa0004fc7dad15c2e7535ffd5abbc616e5c79b6",
       "src": "https://github.com/y9san9/y9nika.nvim"
     }
   }
