@@ -88,8 +88,8 @@ vim.pack.add({
 	"https://github.com/nvim-telescope/telescope.nvim",
 	"https://github.com/lewis6991/gitsigns.nvim",
 	"https://github.com/meanderingprogrammer/render-markdown.nvim",
+	"https://github.com/Wansmer/langmapper.nvim",
 	"https://github.com/windwp/nvim-autopairs",
-	"https://github.com/nvim-mini/mini.surround",
 	"https://github.com/nvim-mini/mini.cursorword",
 	"https://github.com/nvim-lualine/lualine.nvim",
 	"https://github.com/nvim-tree/nvim-web-devicons",
@@ -295,9 +295,23 @@ end)
 
 -- dx
 require("nvim-autopairs").setup()
-require("mini.surround").setup()
 require("mini.cursorword").setup()
 vim.api.nvim_set_hl(0, "MiniCursorword", { link = "Search" })
+
+local function escape(str)
+	local escape_chars = [[;,."|\]]
+	return vim.fn.escape(str, escape_chars)
+end
+
+local en = [[`qwertyuiop[]asdfghjkl;'zxcvbnm,.]]
+local ru = [[ёйцукенгшщзхъфывапролджэячсмитьбю]]
+local en_shift = [[~~QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM<>]]
+local ru_shift = [[ËЁЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ]]
+
+vim.opt.langmap = vim.fn.join({ escape(ru_shift) .. ";" .. escape(en_shift), escape(ru) .. ";" .. escape(en) }, ",")
+
+local langmapper = require("langmapper")
+langmapper.setup()
 
 -- visuals
 require("lualine").setup({
@@ -322,3 +336,5 @@ require("lualine").setup({
 })
 require("nvim-highlight-colors").setup()
 require("render-markdown").setup()
+
+langmapper.automapping({ global = true, buffer = true })
